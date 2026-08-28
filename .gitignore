@@ -1,0 +1,19 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+inst/doc
+/doc/
+/Meta/
+src/*.o
+src/*.so
+src/*.dll
+
+# data/*.rda IS committed: R-universe builds from the repo as-is and does not
+# run data-raw/. Regenerate with data-raw/build.R after a curating-omics change.
+# Pan-cancer is excluded from the bundle (too large); everything else is < 100 MB
+# per file.
+
+# ad hoc logs
+*.log

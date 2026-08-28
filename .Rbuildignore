@@ -1,0 +1,10 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^data-raw$
+^\.github$
+^LICENSE\.md$
+^README\.md$
+^\.git$
+^\.gitignore$
+^.*\.log$
+^\.Rcheck$

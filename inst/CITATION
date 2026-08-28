@@ -1,0 +1,31 @@
+citHeader("To cite omicscurated, and please also cite MLOmics, TCGA-CDR, and TCGA:")
+
+bibentry(
+  bibtype  = "Manual",
+  title    = "omicscurated: Curated TCGA Multi-Omics Datasets for Machine-Learning Benchmarks",
+  author   = person("Imad", "El Badisy"),
+  year     = "2026",
+  note     = "R package version 0.1.0",
+  url      = "https://github.com/ielbadisy/omicscurated"
+)
+
+bibentry(
+  bibtype  = "Article",
+  title    = "MLOmics: A comprehensive benchmark for machine learning on cancer multi-omics data",
+  author   = "Yang and colleagues",
+  journal  = "Scientific Data",
+  year     = "2025",
+  doi      = "10.1038/s41597-025-05235-x"
+)
+
+bibentry(
+  bibtype  = "Article",
+  title    = "An Integrated TCGA Pan-Cancer Clinical Data Resource to Drive High-Quality Survival Outcome Analytics",
+  author   = "Liu and colleagues",
+  journal  = "Cell",
+  volume   = "173",
+  number   = "2",
+  pages    = "400--416",
+  year     = "2018",
+  doi      = "10.1016/j.cell.2018.02.052"
+)
