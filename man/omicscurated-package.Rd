@@ -6,7 +6,7 @@
 \alias{omicscurated-package}
 \title{omicscurated: Curated TCGA Multi-Omics Datasets for Machine-Learning Benchmarks}
 \description{
-Machine-learning-ready tabular snapshots of the MLOmics cancer multi-omics benchmark: 19 TCGA datasets across four omics modalities (mRNA, miRNA, DNA methylation, copy-number variation), each harmonised to a common sample space with subtype labels, TCGA-CDR survival endpoints, and a fixed stratified five-fold split. Datasets are bundled at a compact feature tier for interactive use; the 32-class pan-cancer dataset and the full feature tier are archived on Zenodo. The curation pipeline that produces these objects lives in the companion 'curating-omics' repository and is not re-run here. The bundled data exceeds CRAN size limits; install from R-universe.
+Machine-learning-ready tabular snapshots of the MLOmics cancer multi-omics benchmark: 19 TCGA datasets across four omics modalities (mRNA, miRNA, DNA methylation, copy-number variation), each harmonised to a common sample space with subtype labels, TCGA-CDR survival endpoints, and a fixed stratified five-fold split, plus a task registry and loader that return ready-to-fit views for classification, regression, survival, clustering and imputation. Datasets are bundled at a compact feature tier for interactive use; the 32-class pan-cancer dataset and the full feature tier are archived on Zenodo. The curation pipeline that produces these objects lives in the companion 'curating-omics' repository and is not re-run here. The bundled data exceeds CRAN size limits; install from R-universe.
 }
 \seealso{
 Useful links:
