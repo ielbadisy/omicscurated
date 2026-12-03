@@ -32,8 +32,9 @@ Values are per-feature z-scores (from MLOmics). A modality absent upstream
 is \code{NULL}. Columns are the top features by median absolute deviation
 (2000 per modality in the bundled tier; fewer for miRNA).}
 \item{\code{clinical}}{data frame keyed by \code{sample_barcode}, with
-\code{patient_barcode}, \code{cohort}, \code{subtype} (factor, integer-coded molecular
-subtype or \code{NA}), \code{OS.time}/\code{OS.event} and \code{PFI.time}/\code{PFI.event} from
+\code{patient_barcode}, \code{cohort}, \code{subtype} (integer-coded molecular subtype,
+\code{subtype_0}, ..., or \code{NA}; names in \link{omicscurated_labels}), \code{OS.time}/\code{OS.event}
+and \code{PFI.time}/\code{PFI.event} from
 TCGA-CDR, \code{age}, \code{sex}, \code{stage}, \code{grade}.}
 \item{\code{splits}}{data frame \code{sample_barcode}, \code{fold} (1-5). One canonical
 stratified split, stratified on \code{subtype} where available, otherwise on
@@ -98,19 +99,30 @@ Datasets by task:
 \item subtype classification: \code{gsbrca}, \code{gscoad}, \code{gsgbm}, \code{gslgg}, \code{gsov}
 \item subtype clustering (survival endpoints, no subtype label): \code{acc}, \code{kirp},
 \code{kirc}, \code{lihc}, \code{luad}, \code{lusc}, \code{prad}, \code{thca}, \code{thym}
-\item omics imputation (variant cohorts with induced missingness; see
-\verb{<cohort>$missingness} where present): \code{impbrca}, \code{impcoad}, \code{impgbm},
-\code{implgg}, \code{impov}
+\item omics imputation (complete matrices; mask them with \code{\link[=mcarmask]{mcarmask()}}):
+\code{impbrca}, \code{impcoad}, \code{impgbm}, \code{implgg}, \code{impov}. They repeat the samples of
+their GS-* twin.
 }
+
+Task-ready views (outcome, usable samples, canonical fold) come from \code{\link[=tasks]{tasks()}}
+and \code{\link[=loadtask]{loadtask()}}.
+
+\strong{Anonymised features.} In \code{gsgbm}, \code{gslgg}, \code{gsov} and their \verb{imp*} twins the
+MLOmics feature names do not belong to their values in any modality (an audit
+of co-expression modules, miRNA clusters, genomic adjacency and sex-linked
+expression; see the data descriptor). Values and sample alignment are intact,
+so these cohorts serve every prediction task, but their features are named
+\code{f00001}, ... Do not interpret them gene by gene; the MLOmics names are in
+\link{omicscurated_featuremap} for traceability only.
 
 The 32-class pan-cancer dataset (7,963 samples) is not bundled here because
 its object exceeds hosting file-size limits; it is available in the
 \code{curating-omics} \code{standard} tier and the Zenodo deposit. \code{omicscurated_manifest}
 still lists it.
 
-\code{subtype} levels are integer-coded (\code{subtype_0}, \code{subtype_1}, ...). Mapping
-them to named molecular subtypes (PAM50, glioma, etc.) requires the MLOmics
-\verb{GS-Subtype labels.xlsx} cross-reference.
+\code{subtype} levels are integer-coded (\code{subtype_0}, \code{subtype_1}, ...); their names
+(PAM50, glioma subtypes, ...) are in \link{omicscurated_labels}, and
+\code{loadtask(labels = TRUE)} applies them.
 }
 \examples{
 data(gsbrca)
