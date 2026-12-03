@@ -5,15 +5,19 @@ bibentry(
   title    = "omicscurated: Curated TCGA Multi-Omics Datasets for Machine-Learning Benchmarks",
   author   = person("Imad", "El Badisy"),
   year     = "2026",
-  note     = "R package version 0.1.0",
+  note     = "R package version 1.0.0",
   url      = "https://github.com/ielbadisy/omicscurated"
 )
 
 bibentry(
   bibtype  = "Article",
-  title    = "MLOmics: A comprehensive benchmark for machine learning on cancer multi-omics data",
-  author   = "Yang and colleagues",
+  title    = "{MLOmics}: Cancer Multi-Omics Database for Machine Learning",
+  author   = c(person("Ziwei", "Yang"), person("Rikuto", "Kotoge"), person("Xihao", "Piao"),
+               person("Zheng", "Chen"), person("Lingwei", "Zhu"), person("Peng", "Gao"),
+               person("Yasuko", "Matsubara"), person("Yasushi", "Sakurai"), person("Jimeng", "Sun")),
   journal  = "Scientific Data",
+  volume   = "12",
+  pages    = "913",
   year     = "2025",
   doi      = "10.1038/s41597-025-05235-x"
 )
