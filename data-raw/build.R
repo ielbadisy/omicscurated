@@ -93,5 +93,14 @@ if (file.exists(manifest_path)) {
   save_one("omicscurated_manifest", as.data.frame(arrow::read_parquet(manifest_path)))
 }
 
+## task registry (bundled cohorts only), label names, MLOmics names of anonymised features
+tb <- c(omicscurated_tasks = "tasks", omicscurated_labels = "labels", omicscurated_featuremap = "feature_map")
+for (k in names(tb)) {
+  d <- pq(tb[[k]])
+  if (k == "omicscurated_tasks") d <- d[d$slug %in% built, ]
+  if (k != "omicscurated_tasks") d <- d[tolower(gsub("[^A-Za-z0-9]", "", d$cohort)) %in% built, ]
+  save_one(k, d)
+}
+
 message("\nbuilt ", length(built), " datasets: ", paste(built, collapse = ", "))
 message("tier: ", tier, "   source: ", art_dir)
