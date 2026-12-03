@@ -8,3 +8,5 @@
 ^\.gitignore$
 ^.*\.log$
 ^\.Rcheck$
+^README\.Rmd$
+^PAPER-IDEAS\.md$
